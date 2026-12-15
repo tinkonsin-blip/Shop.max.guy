@@ -270,4 +270,50 @@ window.addEventListener('load',()=>{
 });
 </script>
 
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<div style="
+  text-align:center;
+  background:linear-gradient(135deg,#080d1b,#172554);
+  padding:25px;
+  border-radius:18px;
+  color:white;
+">
+  <div style="font-family:'Kanit',sans-serif;
+    font-size:14px;letter-spacing:4px;color:#93c5fd;">
+    CURRENT TIME
+  </div>
+
+  <div id="time" style="
+    font-family:'Orbitron',sans-serif;
+    font-size:38px;
+    font-weight:900;
+    color:#60dfff;
+    text-shadow:0 0 12px #38bdf8;
+    margin:12px 0;
+  ">00:00:00</div>
+
+  <div id="date" style="
+    font-family:'Kanit',sans-serif;
+    font-size:15px;color:#dbeafe;
+  "></div>
+</div>
+
+<script>
+function updateClock(){
+  const now = new Date();
+  document.getElementById("time").textContent =
+    now.toLocaleTimeString("th-TH",{hour12:false});
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("th-TH",{
+      weekday:"long",
+      day:"numeric",
+      month:"long",
+      year:"numeric"
+    });
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+
 </body></html>
