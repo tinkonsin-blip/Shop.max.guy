@@ -269,51 +269,36 @@ window.addEventListener('load',()=>{
   if(attempt&&attempt.then){attempt.then(()=>updateMusicUI(true)).catch(()=>updateMusicUI(false))}
 });
 </script>
+  
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<div style="
-  text-align:center;
-  background:linear-gradient(135deg,#080d1b,#172554);
-  padding:25px;
-  border-radius:18px;
-  color:white;
-">
-  <div style="font-family:'Kanit',sans-serif;
-    font-size:14px;letter-spacing:4px;color:#93c5fd;">
+<div style="text-align:center;background:#080d1b;padding:20px;border-radius:15px;color:white;">
+  <div style="font-family:Kanit;font-size:14px;letter-spacing:4px;color:#93c5fd;">
     CURRENT TIME
   </div>
-
-  <div id="time" style="
-    font-family:'Orbitron',sans-serif;
-    font-size:38px;
-    font-weight:900;
-    color:#60dfff;
-    text-shadow:0 0 12px #38bdf8;
-    margin:12px 0;
-  ">00:00:00</div>
-
-  <div id="date" style="
-    font-family:'Kanit',sans-serif;
-    font-size:15px;color:#dbeafe;
-  "></div>
+  <div id="myClock" style="font-family:Orbitron;font-size:38px;font-weight:900;color:#60dfff;text-shadow:0 0 12px #38bdf8;margin:12px;">
+    00:00:00
+  </div>
+  <div id="myDate" style="font-family:Kanit;color:#dbeafe;"></div>
 </div>
 
 <script>
-function updateClock(){
+function updateMyClock(){
   const now = new Date();
-  document.getElementById("time").textContent =
+  document.getElementById("myClock").textContent =
     now.toLocaleTimeString("th-TH",{hour12:false});
-  document.getElementById("date").textContent =
+  document.getElementById("myDate").textContent =
     now.toLocaleDateString("th-TH",{
-      weekday:"long",
-      day:"numeric",
-      month:"long",
-      year:"numeric"
+      weekday:"long",day:"numeric",
+      month:"long",year:"numeric"
     });
 }
-updateClock();
-setInterval(updateClock,1000);
-</script>
+updateMyClock();
+setInterval(updateMyClock,1000);
+</script>  <!-- โค้ดเว็บไซต์เดิม -->
 
-</body></html>
+  <!-- วางโค้ดนาฬิกาตรงนี้ -->
+
+</body>
+</html>
+
